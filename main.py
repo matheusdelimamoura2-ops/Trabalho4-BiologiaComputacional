@@ -86,7 +86,7 @@ index_A = lista_B.index(max(lista_B))
 print(lista_B)
 print(index_A+1)
 m_sim = similaridade(w, s, g)
-alinha_w,alinha_s = alinha(w,t,len(s),len(w),m_sim)
+alinha_w,alinha_s = alinha(w,s,len(s),len(w),m_sim)
 m_sim = similaridade(w,t, g)
 alinha_w1,alinha_t = alinha(w,t,len(s), len(t),m_sim)
 m_sim = similaridade(w, y, g)
@@ -109,8 +109,8 @@ for i in range (max(len(alinha_w),len(alinha_w),len(alinha_w2),len(alinha_w3))) 
     alinha_z += "-"
  if alinha_w[i] == "-" or alinha_w1[i] == "-" or  alinha_w2[i] == "-" or alinha_w3[i] == "-" :
   if alinha_w[i] != "-" :
-      alinha_w = alinha_w[i] + "-" + alinha_w[i:]
-      alinha_s = alinha_w[i] + "-" + alinha_w[i:]
+      alinha_w = alinha_w[:i] + "-" + alinha_w[i:]
+      alinha_s = alinha_s[:i] + "-" + alinha_s[i:]
   if alinha_w1[i] != "-" :
       alinha_w1 = alinha_w1[:i] + "-" + alinha_w1[i:]
       alinha_t = alinha_t[:i] + "-" + alinha_t[i:]
