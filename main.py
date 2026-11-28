@@ -86,49 +86,48 @@ index_A = lista_B.index(max(lista_B))
 print(lista_B)
 print(index_A+1)
 m_sim = similaridade(w, s, g)
-alinha_s_0,alinha_w = alinha(w,t,len(s),len(w),m_sim)
+alinha_w,alinha_s = alinha(w,t,len(s),len(w),m_sim)
 m_sim = similaridade(w,t, g)
-alinha_s_1,alinha_t = alinha(w,t,len(s), len(t),m_sim)
+alinha_w1,alinha_t = alinha(w,t,len(s), len(t),m_sim)
 m_sim = similaridade(w, y, g)
-alinha_s_2,alinha_y =  alinha(w,y,len(s), len(y),m_sim)
+alinha_w2,alinha_y =  alinha(w,y,len(s), len(y),m_sim)
 m_sim = similaridade(w, z, g)
-alinha_s_3,alinha_z = alinha(w,z,len(s), len(z),m_sim)
+alinha_w3,alinha_z = alinha(w,z,len(s), len(z),m_sim)
 i = 0
-while i < max(len(alinha_s_0),len(alinha_s_1),len(alinha_s_2),len(alinha_s_3)):
- if i >= len(alinha_s_0):
-    alinha_s_0 += "-"
-    alinha_w += "-"
- if i >= len(alinha_s_1):
-     alinha_s_1 += "-"
+for i in range (max(len(alinha_w),len(alinha_w),len(alinha_w2),len(alinha_w3))) :
+ if i >= len(alinha_w):
+    alinha_w+= "-"
+    alinha_s += "-"
+ if i >= len(alinha_w1):
+     alinha_w2 += "-"
      alinha_t += "-"
- if i >= len(alinha_s_2):
-    alinha_s_2 += "-"
+ if i >= len(alinha_w2):
+    alinha_w3 += "-"
     alinha_y += "-"
- if i >= len(alinha_s_3):
-    alinha_s_3 += "-"
+ if i >= len(alinha_w3):
+    alinha_w += "-"
     alinha_z += "-"
- gap = (alinha_s_0[i] == "-" or alinha_s_1[i] == "-" or  alinha_s_2[i] == "-" or alinha_s_3[i] == "-")
- if gap :
-  if alinha_s_0[i] != "-" :
-      alinha_s_0 = alinha_s_0[i] + "-" + alinha_s_0[i:]
+ if alinha_w[i] == "-" or alinha_w1[i] == "-" or  alinha_w2[i] == "-" or alinha_w3[i] == "-" :
+  if alinha_w[i] != "-" :
       alinha_w = alinha_w[i] + "-" + alinha_w[i:]
-  if alinha_s_1[i] != "-" :
-      alinha_s_1 = alinha_s_1[:i] + "-" + alinha_s_1[i:]
+      alinha_s = alinha_w[i] + "-" + alinha_w[i:]
+  if alinha_w1[i] != "-" :
+      alinha_w1 = alinha_w1[:i] + "-" + alinha_w1[i:]
       alinha_t = alinha_t[:i] + "-" + alinha_t[i:]
-  if alinha_s_2[i] != "-":
-     alinha_s_2 = alinha_s_2[:i] + "-" + alinha_s_2[i:]
+  if alinha_w2[i] != "-":
+     alinha_w2 = alinha_w2[:i] + "-" + alinha_w2[i:]
      alinha_y = alinha_y[:i] + "-" + alinha_y[i:]
-  if alinha_s_3[i] != "-":
-     alinha_s_3 = alinha_s_3[:i] + "-" + alinha_s_3[i:]
+  if alinha_w3[i] != "-":
+     alinha_w3 = alinha_w3[:i] + "-" + alinha_w3[i:]
      alinha_z = alinha_z[:i] + "-" + alinha_z[i:]
  i += 1
-print(alinha_s_0)
+print(alinha_w)
 print(alinha_w)
 print(alinha_t)
 print(alinha_y)
 print(alinha_z)
 alinhamento = MultipleSeqAlignment([
-    SeqRecord(Seq(alinha_s_0), id="Maribacter aestuarii"),
+    SeqRecord(Seq(alinha_w), id="Maribacter aestuarii"),
     SeqRecord(Seq(alinha_w), id="Maribacter halichondriae"),
     SeqRecord(Seq(alinha_t), id="Maribacter cobaltidurans"),
     SeqRecord(Seq(alinha_y), id="Zobellia galactanivorans"),
