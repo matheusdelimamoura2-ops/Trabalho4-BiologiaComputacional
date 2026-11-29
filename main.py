@@ -4,23 +4,19 @@ from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 from Bio.Align import MultipleSeqAlignment
 from Bio.Phylo.TreeConstruction import DistanceCalculator, DistanceTreeConstructor
-from Bio import Phylo
+from Bio import Phylo, SeqIO
 i = 0
 j = 0
-def arquivo(st):
- sequencia = []
- with open(st, "r") as file:
-  for linha in file:
-   linha = linha.strip()
-   if not linha or linha.startswith('>'):
-    continue
-   sequencia.append(linha)
-  return "".join(sequencia)
 def p(s,t,i,j):
-    if s[i-1] == t[j-1]:
-        return 1
-    elif s[i-1] != t[j-1] :
-        return -1
+ if s[i-1] == t[j-1]:
+   return 1
+ elif s[i-1] != t[j-1] :
+   return -1
+def arquivo(st,gene):
+    alvo_tag = f"[gene={gene}]"
+    for record in SeqIO.parse(st, "fasta"):
+     if alvo_tag in record.description:
+       return str(record.seq)
 def entrada():
  g = -2
  p_1 = 1
@@ -57,23 +53,15 @@ def alinha(s,t,i,j,m_sim,) :
     alinha_s += "-"
     alinha_t += t[j-1]
  return alinha_s,alinha_t
-g,p_1,p_2 = entrada()
-s = arquivo("Fasta_1.fna")
-w = arquivo("Fasta_2.fna")
-t = arquivo("Fasta_3.fna")
-y = arquivo("Fasta_4.fna")
-z = arquivo("Fasta_5.fna")
-s = s[0:1425]
-w = w[0:1425]
-t = t[4019924:4021349]
-y = y[138:1563]
-z = z[17:1442]
-lista_A = [s,w,t,y,z]
-matriz_A = [[0 for _ in range(5)] for _ in range(5)]
-soma = 0
-lista_B = []
-for i in range(0,5) :
- for j in range (0,5) :
+def comparacao_genes(s,w,t,y,z):
+ lista_A = [s,w,t,y,z]
+ global g
+ matriz_A = [[0 for _ in range(5)] for _ in range(5)]
+ soma = 0
+ lista_B = []
+ lista_C = [0,1,2,3,4]
+ for i in range(0,5) :
+  for j in range (0,5) :
     if i == j :
       continue
     else:
@@ -82,61 +70,73 @@ for i in range(0,5) :
      if j == 4 :
       lista_B.append(soma)
       soma = 0
-index_A = lista_B.index(max(lista_B))
-print(lista_B)
-print(index_A+1)
-m_sim = similaridade(w, s, g)
-alinha_w,alinha_s = alinha(w,s,len(w),len(s),m_sim)
-m_sim = similaridade(w,t, g)
-alinha_w1,alinha_t = alinha(w,t,len(w), len(t),m_sim)
-m_sim = similaridade(w, y, g)
-alinha_w2,alinha_y =  alinha(w,y,len(w), len(y),m_sim)
-m_sim = similaridade(w, z, g)
-alinha_w3,alinha_z = alinha(w,z,len(w), len(z),m_sim)
-for i in range(max(len(alinha_w),len(alinha_w1),len(alinha_w2),len(alinha_w3))) :
- if i >= len(alinha_w):
-  alinha_w += "-"
-  alinha_s += "-"
- if i >= len(alinha_w1):
-  alinha_w1 += "-"
-  alinha_t += "-"
- if i >= len(alinha_w2):
-  alinha_w2 += "-"
-  alinha_y += "-"
- if i >= len(alinha_w3):
-  alinha_w3 += "-"
-  alinha_z += "-"
- if alinha_w[i] == "-" or alinha_w1[i] == "-" or alinha_w2[i] == "-" or alinha_w3[i] == "-" :
-  if alinha_w[i] != "-" :
-   alinha_w = alinha_w[:i] + "-" + alinha_w[i:]
-   alinha_s = alinha_s[:i] + "-" + alinha_s[i:]
-  if alinha_w1[i] != "-" :
-   alinha_w1 = alinha_w1[:i] + "-" + alinha_w1[i:]
-   alinha_t = alinha_t[:i] + "-" + alinha_t[i:]
-  if alinha_w2[i] != "-":
-   alinha_w2 = alinha_w2[:i] + "-" + alinha_w2[i:]
-   alinha_y = alinha_y[:i] + "-" + alinha_y[i:]
-  if alinha_w3[i] != "-":
-   alinha_w3 = alinha_w3[:i] + "-" + alinha_w3[i:]
-   alinha_z = alinha_z[:i] + "-" + alinha_z[i:]
-print(alinha_w)
-print(alinha_w)
-print(alinha_t)
-print(alinha_y)
-print(alinha_z)
-alinhamento = MultipleSeqAlignment([
+ index_A = lista_B.index(max(lista_B))
+ lista_C.remove(index_A)
+ m_sim = similaridade(lista_A[index_A], lista_A[lista_C[0]], g)
+ alinha_w,alinha_s = alinha(lista_A[index_A],lista_A[lista_C[0]],len(lista_A[index_A]),len(lista_A[lista_C[0]]),m_sim)
+ m_sim = similaridade(lista_A[index_A],lista_A[lista_C[1]], g)
+ alinha_w1,alinha_t = alinha(lista_A[index_A],lista_A[lista_C[1]],len(lista_A[index_A]),len(lista_A[lista_C[1]]),m_sim)
+ m_sim = similaridade(lista_A[index_A],lista_A[lista_C[2]], g)
+ alinha_w2,alinha_y = alinha(lista_A[index_A],lista_A[lista_C[2]],len(lista_A[index_A]),len(lista_A[lista_C[2]]),m_sim)
+ m_sim = similaridade(lista_A[index_A],lista_A[lista_C[3]], g)
+ alinha_w3,alinha_z = alinha(lista_A[index_A],lista_A[lista_C[3]],len(lista_A[index_A]),len(lista_A[lista_C[3]]),m_sim)
+ i = 0
+ while i < max(len(alinha_w),len(alinha_w1),len(alinha_w2),len(alinha_w3)) :
+  if ( i < len(alinha_w) and alinha_w[i] == "-" ) or (i < len(alinha_w1) and alinha_w1[i] == "-" ) or (i < len(alinha_w2) and alinha_w2[i] == "-") or (i < len(alinha_w3) and alinha_w3[i] == "-") :
+   if i >= len(alinha_w) or alinha_w[i] != "-" :
+     alinha_w = alinha_w[:i] + "-" + alinha_w[i:]
+     alinha_s = alinha_s[:i] + "-" + alinha_s[i:]
+   if i >= len(alinha_w1) or alinha_w1[i] != "-" :
+    alinha_w1 = alinha_w1[:i] + "-" + alinha_w1[i:]
+    alinha_t = alinha_t[:i] + "-" + alinha_t[i:]
+   if i >= len(alinha_w2) or alinha_w2[i] != "-" :
+     alinha_w2 = alinha_w2[:i] + "-" + alinha_w2[i:]
+     alinha_y = alinha_y[:i] + "-" + alinha_y[i:]
+   if i >= len(alinha_w3) or alinha_w3[i] != "-" :
+    alinha_w3 = alinha_w3[:i] + "-" + alinha_w3[i:]
+    alinha_z = alinha_z[:i] + "-" + alinha_z[i:]
+  i += 1
+ print(alinha_w)
+ print(alinha_s)
+ print(alinha_t)
+ print(alinha_y)
+ print(alinha_z)
+ print("")
+ alinhamento = MultipleSeqAlignment([
     SeqRecord(Seq(alinha_w), id="Maribacter aestuarii"),
-    SeqRecord(Seq(alinha_w), id="Maribacter halichondriae"),
+    SeqRecord(Seq(alinha_s), id="Maribacter halichondriae"),
     SeqRecord(Seq(alinha_t), id="Maribacter cobaltidurans"),
-   SeqRecord(Seq(alinha_y), id="Zobellia galactanivorans"),
-  SeqRecord(Seq(alinha_z), id="Cellulophaga lytica")])
-calc = DistanceCalculator("identity")
-matriz_dist = calc.get_distance(alinhamento)
-construtor = DistanceTreeConstructor()
-arvore = construtor.nj(matriz_dist)
-arvore.root_with_outgroup({"name": "Cellulophaga lytica"})
-Phylo.draw_ascii(arvore)
-Phylo.write(arvore, "arvore.nwk", "newick")
+    SeqRecord(Seq(alinha_y), id="Zobellia galactanivorans"),
+    SeqRecord(Seq(alinha_z), id="Cellulophaga lytica")])
+ calc = DistanceCalculator("identity")
+ matriz_dist = calc.get_distance(alinhamento)
+ construtor = DistanceTreeConstructor()
+ arvore = construtor.nj(matriz_dist)
+ arvore.root_with_outgroup({"name": "Cellulophaga lytica"})
+ Phylo.draw_ascii(arvore)
+ Phylo.write(arvore, "arvore.nwk", "newick")
+g,p_1,p_2 = entrada()
+s_dna_A = arquivo("Fasta_1.fna","dnaA")
+w_dna_A  = arquivo("Fasta_2.fna","dnaA")
+t_dna_A = arquivo("Fasta_3.fna","dnaA")
+y_dna_A = arquivo("Fasta_4.fna","dnaA")
+z_dna_A = arquivo("Fasta_5.fna","dnaA")
+s_dna_B = arquivo("Fasta_1.fna","dnaB")
+w_dna_B  = arquivo("Fasta_2.fna","dnaB")
+t_dna_B= arquivo("Fasta_3.fna","dnaB")
+y_dna_B = arquivo("Fasta_4.fna","dnaB")
+z_dna_b = arquivo("Fasta_5.fna","dnaB")
+s_gyrB = arquivo("Fasta_1.fna","gyrB")
+w_gyrB = arquivo("Fasta_2.fna","gyrB")
+t_gyrB = arquivo("Fasta_3.fna","gyrB")
+y_gyrB = arquivo("Fasta_4.fna","gyrB")
+z_gyrB = arquivo("Fasta_5.fna","gyrB")
+comparacao_genes(s_dna_A,w_dna_A,t_dna_A,y_dna_A,z_dna_A)
+comparacao_genes(s_dna_B,w_dna_B,t_dna_B,y_dna_B,z_dna_b)
+comparacao_genes(s_gyrB,w_gyrB,t_gyrB,y_gyrB,z_gyrB)
+
+
+
 
 
 
