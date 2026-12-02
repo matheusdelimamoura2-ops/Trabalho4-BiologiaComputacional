@@ -5,56 +5,25 @@ sys.setrecursionlimit(3000)
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 from Bio.Align import MultipleSeqAlignment
+from Bio.Align import PairwiseAligner
 i = 0
 j = 0
-g = -2
-def p(s,t,i,j):
- if s[i-1] == t[j-1]:
-   return 1
- elif s[i-1] != t[j-1] :
-   return -1
+alinha_A = PairwiseAligner()
+alinha_A.mode = "global"
+alinha_A.match_score = 1.0
+alinha_A.mismatch_score = -1.0
+alinha_A.open_gap_score = -8.0
+alinha_A.extend_gap_score = -1.0
 def arquivo(st,gene):
     alvo_tag = f"[gene={gene}]"
     for record in SeqIO.parse(st, "fasta"):
      if alvo_tag in record.description:
        return str(record.seq)
-def entrada():
- g = -2
- p_1 = 1
- p_2 = -1
- return g,p_1,p_2
-def similaridade(s,t,g) :
- m = len(s)
- n = len(t)
- matriz = [[0 for _ in range(n+1)] for _ in range(m+1)]
- for i in range(m+1):
-  matriz[i][0] = i * g
- for j in range(n+1):
-    matriz[0][j] = j * g
- for i in range(1,m+1):
-    for j in range(1,n+1):
-        matriz[i][j] = max(matriz[i-1][j] + g , matriz[i][j-1] + g, matriz[i-1][j-1] + p(s,t,i,j))
- return matriz
-def alinha(s,t,i,j,m_sim,) :
- global g
- alinha_s = ""
- alinha_t = ""
- if i == 0 and j == 0:
-  return alinha_s,alinha_t
- elif i > 0 and m_sim[i][j] == m_sim[i-1][j] + g :
-     alinha_s,alinha_t = alinha(s,t,i - 1, j, m_sim)
-     alinha_s += s[i-1]
-     alinha_t += "-"
- elif i > 0 and j > 0 and m_sim[i][j] == m_sim[i - 1][j - 1] + p(s,t,i,j) :
-     alinha_s,alinha_t = alinha(s,t,i-1,j-1,m_sim)
-     alinha_s += s[i-1]
-     alinha_t += t[j-1]
- elif j > 0 and m_sim[i][j] == m_sim[i][j-1] + g :
-    alinha_s,alinha_t = alinha(s,t,i,j-1,m_sim)
-    alinha_s += "-"
-    alinha_t += t[j-1]
- return alinha_s,alinha_t
+def alinha(s,t) :
+ melhor = alinha_A.align(s,t)[0]
+ return str(melhor[0]),str(melhor[1])
 def comparacao_genes(s,w,t,y,z):
+ global alinhamento
  lista_A = [s,w,t,y,z]
  global g
  matriz_A = [[0 for _ in range(5)] for _ in range(5)]
@@ -66,21 +35,17 @@ def comparacao_genes(s,w,t,y,z):
     if i == j :
       continue
     else:
-     matriz_A[i][j] = similaridade(lista_A[i], lista_A[j], g)[len(lista_A[i])][len(lista_A[j])]
+     matriz_A[i][j] = alinha_A.score(lista_A[i],lista_A[j])
      soma += matriz_A[i][j]
      if j == 4 :
       lista_B.append(soma)
       soma = 0
  index_A = lista_B.index(max(lista_B))
  lista_C.remove(index_A)
- m_sim = similaridade(lista_A[index_A], lista_A[lista_C[0]], g)
- alinha_0,alinha_s = alinha(lista_A[index_A],lista_A[lista_C[0]],len(lista_A[index_A]),len(lista_A[lista_C[0]]),m_sim)
- m_sim = similaridade(lista_A[index_A],lista_A[lista_C[1]], g)
- alinha_1,alinha_t = alinha(lista_A[index_A],lista_A[lista_C[1]],len(lista_A[index_A]),len(lista_A[lista_C[1]]),m_sim)
- m_sim = similaridade(lista_A[index_A],lista_A[lista_C[2]], g)
- alinha_2,alinha_y = alinha(lista_A[index_A],lista_A[lista_C[2]],len(lista_A[index_A]),len(lista_A[lista_C[2]]),m_sim)
- m_sim = similaridade(lista_A[index_A],lista_A[lista_C[3]], g)
- alinha_3,alinha_z = alinha(lista_A[index_A],lista_A[lista_C[3]],len(lista_A[index_A]),len(lista_A[lista_C[3]]),m_sim)
+ alinha_0,alinha_s = alinha(lista_A[index_A],lista_A[lista_C[0]])
+ alinha_1,alinha_t = alinha(lista_A[index_A],lista_A[lista_C[1]])
+ alinha_2,alinha_y =  alinha(lista_A[index_A],lista_A[lista_C[2]])
+ alinha_3,alinha_z = alinha(lista_A[index_A],lista_A[lista_C[3]])
  i = 0
  while i < max(len(alinha_0),len(alinha_1),len(alinha_2),len(alinha_3)) :
   if ( i < len(alinha_0) and alinha_0[i] == "-" ) or (i < len(alinha_1) and alinha_1[i] == "-" ) or (i < len(alinha_2) and alinha_2[i] == "-") or (i < len(alinha_3) and alinha_3[i] == "-") :
@@ -97,17 +62,22 @@ def comparacao_genes(s,w,t,y,z):
     alinha_3 = alinha_3[:i] + "-" + alinha_3[i:]
     alinha_z = alinha_z[:i] + "-" + alinha_z[i:]
   i += 1
- print("Maribacter aestuarii :      ",alinha_0)
- print("Maribacter halichondriae :  ", alinha_s)
- print("Maribacter cobaltidurans :  ",  alinha_t)
- print("Maribacter_dokdonensis :    ", alinha_y)
- print("Maribacter hydrothermalis : " ,alinha_z)
+ lista_A[index_A] = alinha_0
+ lista_A[lista_C[0]] = alinha_s
+ lista_A[lista_C[1]] = alinha_t
+ lista_A[lista_C[2]] = alinha_y
+ lista_A[lista_C[3]] = alinha_z
+ print("Maribacter aestuarii :      ",lista_A[0])
+ print("Maribacter halichondriae :  ", lista_A[1])
+ print("Maribacter cobaltidurans :  ",  lista_A[2])
+ print("Maribacter_dokdonensis :    ", lista_A[3])
+ print("Maribacter hydrothermalis : " , lista_A[4])
  alinhamento = MultipleSeqAlignment([
-    SeqRecord(Seq(alinha_0), id="Maribacter aestuarii"),
-    SeqRecord(Seq(alinha_s), id="Maribacter halichondriae"),
-    SeqRecord(Seq(alinha_t), id="Maribacter cobaltidurans"),
-    SeqRecord(Seq(alinha_y), id="Maribacter_dokdonensis"),
-    SeqRecord(Seq(alinha_z), id="Maribacter hydrothermalis"),
+    SeqRecord(Seq(lista_A[0]), id="Maribacter aestuarii"),
+    SeqRecord(Seq(lista_A[1]), id="Maribacter halichondriae"),
+    SeqRecord(Seq(lista_A[2]), id="Maribacter cobaltidurans"),
+    SeqRecord(Seq(lista_A[3]), id="Maribacter_dokdonensis"),
+    SeqRecord(Seq(lista_A[4]), id="Maribacter hydrothermalis"),
  ])
  calc = DistanceCalculator("identity")
  matriz_dist = calc.get_distance(alinhamento)
