@@ -89,12 +89,13 @@ def comparacao_genes(s,w,t,y,z):
         ident = (1.0 - matriz_dist[nome,nome1]) * 100
         linha.append(round(ident, 2))
     matriz_C.append(linha)
+ nomes = matriz_dist.names
  for i in range(0,5) :
   for j in range (0,5) :
     if i == j or i > j :
       continue
     else:
-     print("Identidade Par-a-Par entre ",matriz_D[i],"e",matriz_D[j],"é :" , matriz_C[i][j],"%")
+     print("Identidade Par-a-Par entre ",nomes[i],"e",nomes[j],"é :" , matriz_C[i][j],"%")
 s_dna_A = arquivo("Fasta_1.fna","dnaA")
 w_dna_A  = arquivo("Fasta_2.fna","dnaA")
 t_dna_A = arquivo("Fasta_3.fna","dnaA")
