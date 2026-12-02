@@ -70,13 +70,13 @@ def comparacao_genes(s,w,t,y,z):
  print("Maribacter aestuarii :      ",lista_A[0])
  print("Maribacter halichondriae :  ", lista_A[1])
  print("Maribacter cobaltidurans :  ",  lista_A[2])
- print("Maribacter_dokdonensis :    ", lista_A[3])
+ print("Maribacter dokdonensis :    ", lista_A[3])
  print("Maribacter hydrothermalis : " , lista_A[4])
  alinhamento = MultipleSeqAlignment([
     SeqRecord(Seq(lista_A[0]), id="Maribacter aestuarii"),
     SeqRecord(Seq(lista_A[1]), id="Maribacter halichondriae"),
     SeqRecord(Seq(lista_A[2]), id="Maribacter cobaltidurans"),
-    SeqRecord(Seq(lista_A[3]), id="Maribacter_dokdonensis"),
+    SeqRecord(Seq(lista_A[3]), id="Maribacter dokdonensis"),
     SeqRecord(Seq(lista_A[4]), id="Maribacter hydrothermalis"),
  ])
  calc = DistanceCalculator("identity")
