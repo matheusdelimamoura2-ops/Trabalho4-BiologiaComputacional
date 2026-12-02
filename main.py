@@ -120,7 +120,6 @@ def comparacao_genes(s,w,t,y,z):
         ident = (1.0 - matriz_dist[nome,nome1]) * 100
         linha.append(round(ident, 2))
     matriz_C.append(linha)
- print(matriz_C)
  for i in range(0,5) :
   for j in range (0,5) :
     if i == j or i > j :
