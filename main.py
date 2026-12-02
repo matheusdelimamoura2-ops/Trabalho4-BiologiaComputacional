@@ -7,6 +7,7 @@ from Bio.Phylo.TreeConstruction import DistanceCalculator, DistanceTreeConstruct
 from Bio import Phylo, SeqIO
 i = 0
 j = 0
+g = -2
 def p(s,t,i,j):
  if s[i-1] == t[j-1]:
    return 1
@@ -106,16 +107,26 @@ def comparacao_genes(s,w,t,y,z):
     SeqRecord(Seq(alinha_w), id="Maribacter aestuarii"),
     SeqRecord(Seq(alinha_s), id="Maribacter halichondriae"),
     SeqRecord(Seq(alinha_t), id="Maribacter cobaltidurans"),
-    SeqRecord(Seq(alinha_y), id="Zobellia galactanivorans"),
-    SeqRecord(Seq(alinha_z), id="Cellulophaga lytica")])
+    SeqRecord(Seq(alinha_y), id="Maribacter_dokdonensis"),
+    SeqRecord(Seq(alinha_z), id="Maribacter hydrothermalis"),
+ ])
  calc = DistanceCalculator("identity")
  matriz_dist = calc.get_distance(alinhamento)
- construtor = DistanceTreeConstructor()
- arvore = construtor.nj(matriz_dist)
- arvore.root_with_outgroup({"name": "Cellulophaga lytica"})
- Phylo.draw_ascii(arvore)
- Phylo.write(arvore, "arvore.nwk", "newick")
-g,p_1,p_2 = entrada()
+ matriz_D = ["Maribacter aestuarii","Maribacter halichondriae","Maribacter cobaltidurans","Zobellia galactanivorans","Cellulophaga lytica"]
+ matriz_C = []
+ for nome in  matriz_dist.names :
+    linha = []
+    for nome1 in matriz_dist.names:
+        ident = (1.0 - matriz_dist[nome,nome1]) * 100
+        linha.append(round(ident, 2))
+    matriz_C.append(linha)
+ print(matriz_C)
+ for i in range(0,5) :
+  for j in range (0,5) :
+    if i == j or i > j :
+      continue
+    else:
+     print("Identidade Par-a-Par entre ",matriz_D[i],"e",matriz_D[j],"é :" , matriz_C[i][j],"%")
 s_dna_A = arquivo("Fasta_1.fna","dnaA")
 w_dna_A  = arquivo("Fasta_2.fna","dnaA")
 t_dna_A = arquivo("Fasta_3.fna","dnaA")
@@ -123,17 +134,17 @@ y_dna_A = arquivo("Fasta_4.fna","dnaA")
 z_dna_A = arquivo("Fasta_5.fna","dnaA")
 s_dna_B = arquivo("Fasta_1.fna","dnaB")
 w_dna_B  = arquivo("Fasta_2.fna","dnaB")
-t_dna_B= arquivo("Fasta_3.fna","dnaB")
+t_dna_B = arquivo("Fasta_3.fna","dnaB")
 y_dna_B = arquivo("Fasta_4.fna","dnaB")
-z_dna_b = arquivo("Fasta_5.fna","dnaB")
+z_dna_B = arquivo("Fasta_5.fna","dnaB")
 s_gyrB = arquivo("Fasta_1.fna","gyrB")
 w_gyrB = arquivo("Fasta_2.fna","gyrB")
 t_gyrB = arquivo("Fasta_3.fna","gyrB")
 y_gyrB = arquivo("Fasta_4.fna","gyrB")
 z_gyrB = arquivo("Fasta_5.fna","gyrB")
 comparacao_genes(s_dna_A,w_dna_A,t_dna_A,y_dna_A,z_dna_A)
-comparacao_genes(s_dna_B,w_dna_B,t_dna_B,y_dna_B,z_dna_b)
-comparacao_genes(s_gyrB,w_gyrB,t_gyrB,y_gyrB,z_gyrB)
+comparacao_genes(s_dna_B,w_dna_B,t_dna_B,y_dna_B,z_dna_B)
+comparacao_genes(s_gyrB,w_gyrB,t_gyrB,y_gyrB,z_dna_B)
 
 
 
