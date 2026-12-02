@@ -97,11 +97,12 @@ def comparacao_genes(s,w,t,y,z):
     alinha_w3 = alinha_w3[:i] + "-" + alinha_w3[i:]
     alinha_z = alinha_z[:i] + "-" + alinha_z[i:]
   i += 1
- print(alinha_w)
- print(alinha_s)
- print(alinha_t)
- print(alinha_y)
- print(alinha_z)
+ with open("saida.txt", "w", encoding="utf-8") as arquivo_s:
+     print(alinha_w, file=arquivo_s)
+     print(alinha_s,file=arquivo_s)
+     print(alinha_t, file=arquivo_s)
+     print(alinha_y, file=arquivo_s)
+     print(alinha_z, file=arquivo_s)
  print("")
  alinhamento = MultipleSeqAlignment([
     SeqRecord(Seq(alinha_w), id="Maribacter aestuarii"),
