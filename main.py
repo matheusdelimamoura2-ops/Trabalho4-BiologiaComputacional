@@ -112,7 +112,7 @@ def comparacao_genes(s,w,t,y,z):
  ])
  calc = DistanceCalculator("identity")
  matriz_dist = calc.get_distance(alinhamento)
- matriz_D = ["Maribacter aestuarii","Maribacter halichondriae","Maribacter cobaltidurans","Zobellia galactanivorans","Cellulophaga lytica"]
+ matriz_D = ["Maribacter aestuarii","Maribacter halichondriae","Maribacter cobaltidurans","Maribacter_dokdonensis","Maribacter hydrothermalis"]
  matriz_C = []
  for nome in  matriz_dist.names :
     linha = []
