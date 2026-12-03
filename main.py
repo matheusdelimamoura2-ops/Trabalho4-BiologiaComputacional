@@ -79,14 +79,14 @@ def comparacao_genes(s,w,t,y,z):
     SeqRecord(Seq(lista_A[3]), id="Maribacter dokdonensis"),
     SeqRecord(Seq(lista_A[4]), id="Maribacter hydrothermalis"),
  ])
- calc = DistanceCalculator("identity")
+ calc = DistanceCalculator("blastn", skip_letters="-")
  matriz_dist = calc.get_distance(alinhamento)
  matriz_D = ["Maribacter aestuarii","Maribacter halichondriae","Maribacter cobaltidurans","Maribacter_dokdonensis","Maribacter hydrothermalis"]
  matriz_C = []
  for nome in  matriz_dist.names :
     linha = []
     for nome1 in matriz_dist.names:
-        ident = (1.0 - matriz_dist[nome,nome1]) * 100
+        ident = (1.0 - (matriz_dist[nome,nome1])/1.8) * 100
         linha.append(round(ident, 2))
     matriz_C.append(linha)
  nomes = matriz_dist.names
