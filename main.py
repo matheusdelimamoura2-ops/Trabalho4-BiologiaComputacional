@@ -1,7 +1,5 @@
-import sys
 from Bio import SeqIO
 from Bio.Phylo.TreeConstruction import DistanceCalculator
-sys.setrecursionlimit(3000)
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 from Bio.Align import MultipleSeqAlignment
