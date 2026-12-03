@@ -4,8 +4,6 @@ from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 from Bio.Align import MultipleSeqAlignment
 from Bio.Align import PairwiseAligner
-i = 0
-j = 0
 alinha_A = PairwiseAligner()
 alinha_A.mode = "global"
 alinha_A.match_score = 1.0
