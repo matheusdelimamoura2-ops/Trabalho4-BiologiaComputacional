@@ -1,8 +1,4 @@
 from Bio import SeqIO
-from Bio.Phylo.TreeConstruction import DistanceCalculator
-from Bio.Seq import Seq
-from Bio.SeqRecord import SeqRecord
-from Bio.Align import MultipleSeqAlignment
 from Bio.Align import PairwiseAligner
 alinha_A = PairwiseAligner()
 alinha_A.mode = "global"
@@ -15,6 +11,16 @@ def arquivo(st,gene):
     for record in SeqIO.parse(st, "fasta"):
      if alvo_tag in record.description:
        return str(record.seq)
+def identidade(str1,str2):
+    tam = 0
+    match = 0
+    for a ,b in zip(str1,str2) :
+      if a == "-" and b == "-" :
+         continue
+      tam += 1
+      if a == b :
+       match += 1
+    return round(match/tam * 100 , 2)
 def alinha(s,t) :
  melhor = alinha_A.align(s,t)[0]
  return str(melhor[0]),str(melhor[1])
@@ -63,35 +69,22 @@ def comparacao_genes(s,w,t,y,z):
  lista_A[lista_C[1]] = alinha_t
  lista_A[lista_C[2]] = alinha_y
  lista_A[lista_C[3]] = alinha_z
- print("Maribacter aestuarii :      ",lista_A[0])
+ print("Maribacter aestuarii :      ", lista_A[0])
  print("Maribacter halichondriae :  ", lista_A[1])
- print("Maribacter cobaltidurans :  ",  lista_A[2])
+ print("Maribacter cobaltidurans :  ", lista_A[2])
  print("Maribacter dokdonensis :    ", lista_A[3])
- print("Maribacter hydrothermalis : " , lista_A[4])
- alinhamento = MultipleSeqAlignment([
-    SeqRecord(Seq(lista_A[0]), id="Maribacter aestuarii"),
-    SeqRecord(Seq(lista_A[1]), id="Maribacter halichondriae"),
-    SeqRecord(Seq(lista_A[2]), id="Maribacter cobaltidurans"),
-    SeqRecord(Seq(lista_A[3]), id="Maribacter dokdonensis"),
-    SeqRecord(Seq(lista_A[4]), id="Maribacter hydrothermalis"),
- ])
- calc = DistanceCalculator("blastn", skip_letters="-")
- matriz_dist = calc.get_distance(alinhamento)
+ print("Maribacter hydrothermalis : ", lista_A[4])
+ matriz_dist = [[0 for _ in range(5)] for _ in range(5)]
+ for i in range(0,5) :
+  for j in range (0,5) :
+     matriz_dist[i][j] = identidade(lista_A[i],lista_A[j])
  matriz_D = ["Maribacter aestuarii","Maribacter halichondriae","Maribacter cobaltidurans","Maribacter_dokdonensis","Maribacter hydrothermalis"]
- matriz_C = []
- for nome in  matriz_dist.names :
-    linha = []
-    for nome1 in matriz_dist.names:
-        ident = (1.0 - (matriz_dist[nome,nome1])/1.8) * 100
-        linha.append(round(ident, 2))
-    matriz_C.append(linha)
- nomes = matriz_dist.names
  for i in range(0,5) :
   for j in range (0,5) :
     if i == j or i > j :
       continue
     else:
-     print("Identidade Par-a-Par entre ",nomes[i],"e",nomes[j],"é :" , matriz_C[i][j],"%")
+     print("Identidade Par-a-Par entre ",matriz_D[i],"e",matriz_D[j],"é :" , matriz_dist[i][j],"%")
 s_dna_A = arquivo("Maribacter_aestuarii.fna","dnaA")
 w_dna_A  = arquivo("Maribacter_halichondriae.fna","dnaA")
 t_dna_A = arquivo("Maribacter_cobaltidurans.fna","dnaA")
