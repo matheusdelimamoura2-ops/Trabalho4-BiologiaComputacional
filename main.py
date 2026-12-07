@@ -31,7 +31,6 @@ def alinha(s,t) :
  return str(melhor[0]),str(melhor[1])
 def comparacao_genes(s,w,t,y,z):
  lista_A = [s,w,t,y,z]
- global g
  matriz_A = [[0 for _ in range(5)] for _ in range(5)]
  soma = 0
  lista_B = []
@@ -55,7 +54,7 @@ def comparacao_genes(s,w,t,y,z):
  i = 0
  while i < max(len(alinha_0),len(alinha_1),len(alinha_2),len(alinha_3)) :
   if ( i < len(alinha_0) and alinha_0[i] == "-" ) or (i < len(alinha_1) and alinha_1[i] == "-" ) or (i < len(alinha_2) and alinha_2[i] == "-") or (i < len(alinha_3) and alinha_3[i] == "-") :
-   alinha_0,alinha_s =alinha_estrela(alinha_0, alinha_s, i)
+   alinha_0,alinha_s = alinha_estrela(alinha_0, alinha_s, i)
    alinha_1,alinha_t = alinha_estrela(alinha_1, alinha_t, i)
    alinha_2, alinha_y =  alinha_estrela(alinha_2, alinha_y, i)
    alinha_3, alinha_z = alinha_estrela(alinha_3, alinha_z, i)
