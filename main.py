@@ -6,6 +6,11 @@ alinha_A.match_score = 1.0
 alinha_A.mismatch_score = -1.0
 alinha_A.open_gap_score = -8.0
 alinha_A.extend_gap_score = -1.0
+def alinha_estrela(alinha_a,alinha_b,i):
+  if i >= len(alinha_a) or alinha_a[i] != "-":
+     alinha_a = alinha_a[:i] + "-" + alinha_a[i:]
+     alinha_b = alinha_b[:i] + "-" + alinha_b[i:]
+  return alinha_a,alinha_b
 def arquivo(st,gene):
     alvo_tag = f"[gene={gene}]"
     for record in SeqIO.parse(st, "fasta"):
@@ -25,7 +30,6 @@ def alinha(s,t) :
  melhor = alinha_A.align(s,t)[0]
  return str(melhor[0]),str(melhor[1])
 def comparacao_genes(s,w,t,y,z):
- global alinhamento
  lista_A = [s,w,t,y,z]
  global g
  matriz_A = [[0 for _ in range(5)] for _ in range(5)]
@@ -51,18 +55,10 @@ def comparacao_genes(s,w,t,y,z):
  i = 0
  while i < max(len(alinha_0),len(alinha_1),len(alinha_2),len(alinha_3)) :
   if ( i < len(alinha_0) and alinha_0[i] == "-" ) or (i < len(alinha_1) and alinha_1[i] == "-" ) or (i < len(alinha_2) and alinha_2[i] == "-") or (i < len(alinha_3) and alinha_3[i] == "-") :
-   if i >= len(alinha_0) or alinha_0[i] != "-" :
-     alinha_0 = alinha_0[:i] + "-" + alinha_0[i:]
-     alinha_s = alinha_s[:i] + "-" + alinha_s[i:]
-   if i >= len(alinha_1) or alinha_1[i] != "-" :
-    alinha_1 = alinha_1[:i] + "-" + alinha_1[i:]
-    alinha_t = alinha_t[:i] + "-" + alinha_t[i:]
-   if i >= len(alinha_2) or alinha_2[i] != "-" :
-     alinha_2 = alinha_2[:i] + "-" + alinha_2[i:]
-     alinha_y = alinha_y[:i] + "-" + alinha_y[i:]
-   if i >= len(alinha_3) or alinha_3[i] != "-" :
-    alinha_3 = alinha_3[:i] + "-" + alinha_3[i:]
-    alinha_z = alinha_z[:i] + "-" + alinha_z[i:]
+   alinha_0,alinha_s =alinha_estrela(alinha_0, alinha_s, i)
+   alinha_1,alinha_t = alinha_estrela(alinha_1, alinha_t, i)
+   alinha_2, alinha_y =  alinha_estrela(alinha_2, alinha_y, i)
+   alinha_3, alinha_z = alinha_estrela(alinha_3, alinha_z, i)
   i += 1
  lista_A[index_A] = alinha_0
  lista_A[lista_C[0]] = alinha_s
@@ -74,17 +70,13 @@ def comparacao_genes(s,w,t,y,z):
  print("Maribacter cobaltidurans :  ", lista_A[2])
  print("Maribacter dokdonensis :    ", lista_A[3])
  print("Maribacter hydrothermalis : ", lista_A[4])
- matriz_dist = [[0 for _ in range(5)] for _ in range(5)]
- for i in range(0,5) :
-  for j in range (0,5) :
-     matriz_dist[i][j] = identidade(lista_A[i],lista_A[j])
  matriz_D = ["Maribacter aestuarii","Maribacter halichondriae","Maribacter cobaltidurans","Maribacter_dokdonensis","Maribacter hydrothermalis"]
  for i in range(0,5) :
   for j in range (0,5) :
     if i == j or i > j :
       continue
     else:
-     print("Identidade Par-a-Par entre ",matriz_D[i],"e",matriz_D[j],"é :" , matriz_dist[i][j],"%")
+     print("Identidade Par-a-Par entre ",matriz_D[i],"e",matriz_D[j],"é :" , identidade(lista_A[i],lista_A[j]),"%")
 s_dna_A = arquivo("Maribacter_aestuarii.fna","dnaA")
 w_dna_A  = arquivo("Maribacter_halichondriae.fna","dnaA")
 t_dna_A = arquivo("Maribacter_cobaltidurans.fna","dnaA")
