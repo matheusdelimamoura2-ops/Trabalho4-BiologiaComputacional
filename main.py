@@ -64,11 +64,11 @@ def comparacao_genes(s,w,t,y,z,gene):
  lista_A[lista_C[1]] = alinha_t
  lista_A[lista_C[2]] = alinha_y
  lista_A[lista_C[3]] = alinha_z
- print(f"Maribacter aestuarii {gene} :" ,lista_A[0])
- print(f"Maribacter halichondriae {gene}:  ", lista_A[1])
- print(f"Maribacter cobaltidurans {gene}:  ", lista_A[2])
- print(f"Maribacter dokdonensis {gene}:    ", lista_A[3])
- print(f"Maribacter hydrothermalis {gene} : ", lista_A[4])
+ print(f"Maribacter aestuarii {gene}       :" ,lista_A[0])
+ print(f"Maribacter halichondriae {gene}   :", lista_A[1])
+ print(f"Maribacter cobaltidurans {gene}   :", lista_A[2])
+ print(f"Maribacter dokdonensis {gene}     :", lista_A[3])
+ print(f"Maribacter hydrothermalis {gene}  :", lista_A[4])
  matriz_D = ["Maribacter aestuarii","Maribacter halichondriae","Maribacter cobaltidurans","Maribacter_dokdonensis","Maribacter hydrothermalis"]
  for i in range(0,5) :
   for j in range (0,5) :
