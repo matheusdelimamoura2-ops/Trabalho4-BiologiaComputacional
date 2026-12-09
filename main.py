@@ -76,7 +76,7 @@ def comparacao_genes(s,w,t,y,z,gene):
     if i == j or i > j :
       continue
     else:
-     print("Identidade Par-a-Par entre a",matriz_D[i],"e",matriz_D[j],"é :" , identidade(lista_A[i],lista_A[j]),"%")
+     print("Identidade Par-a-Par entre a",matriz_D[i],"e a",matriz_D[j],"é :" , identidade(lista_A[i],lista_A[j]),"%")
 s_dna_A = arquivo("Maribacter_aestuarii.fna","dnaA")
 w_dna_A  = arquivo("Maribacter_halichondriae.fna","dnaA")
 t_dna_A = arquivo("Maribacter_cobaltidurans.fna","dnaA")
