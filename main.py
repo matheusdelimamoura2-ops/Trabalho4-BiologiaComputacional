@@ -7,18 +7,20 @@ alinha_A.mismatch_score = -1.0
 alinha_A.open_gap_score = -8.0
 alinha_A.extend_gap_score = -1.0
 def alinha_estrela(alinha_a,alinha_a1,alinha_a2,alinha_a3,alinha_b,alinha_c,alinha_d,alinha_e):
-  i = 0
   lista_abc = [alinha_a,alinha_a1,alinha_a2,alinha_a3]
   lista_cba = [ alinha_b,alinha_c,alinha_d,alinha_e]
-  while i < max(len(alinha_a), len(alinha_a1), len(alinha_a2), len(alinha_a3)) :
+  i = 0
+  max_a = max(len(alinha_a),len(alinha_a1),len(alinha_a2),len(alinha_a3))
+  while i < max_a :
    for j in range(4):
     lista_abc_ = lista_abc.copy()
-    lista_abc_.remove(lista_abc[j])
+    lista_abc_.pop(j)
     if i >= len(lista_abc[j]) or lista_abc[j][i] != "-":
         if (i < len(lista_abc_[0]) and lista_abc_[0][i] == "-") or (i < len(lista_abc_[1]) and lista_abc_[1][i] == "-") or (i < len(lista_abc_[2]) and lista_abc_[2][i] == "-"):
          lista_abc[j] =  lista_abc[j][:i] + "-" +  lista_abc[j][i:]
          lista_cba[j] = lista_cba[j][:i] + "-" + lista_cba[j][i:]
    i += 1
+   max_a = max(len(alinha_a),len(alinha_a1),len(alinha_a2),len(alinha_a3))
   return lista_abc[0],lista_cba[0],lista_cba[1],lista_cba[2],lista_cba[3]
 def arquivo(st,gene):
     alvo_tag = f"[gene={gene}]"
@@ -60,12 +62,12 @@ def comparacao_genes(s,w,t,y,z,gene):
  alinha_a1,alinha_c = alinha(lista_A[index_A],lista_A[lista_C[1]])
  alinha_a2,alinha_d =  alinha(lista_A[index_A],lista_A[lista_C[2]])
  alinha_a3,alinha_e = alinha(lista_A[index_A],lista_A[lista_C[3]])
- alinha_0,alinha_s,alinha_t ,alinha_y,alinha_z = alinha_estrela(alinha_a, alinha_a1,alinha_a2,alinha_a3,alinha_b,alinha_c,alinha_d,alinha_e)
- lista_A[index_A] = alinha_0
- lista_A[lista_C[0]] = alinha_s
- lista_A[lista_C[1]] = alinha_t
- lista_A[lista_C[2]] = alinha_y
- lista_A[lista_C[3]] = alinha_z
+ alinha_a,alinha_b,alinha_c,alinha_d,alinha_e = alinha_estrela(alinha_a, alinha_a1,alinha_a2,alinha_a3,alinha_b,alinha_c,alinha_d,alinha_e)
+ lista_A[index_A] = alinha_a
+ lista_A[lista_C[0]] = alinha_b
+ lista_A[lista_C[1]] = alinha_c
+ lista_A[lista_C[2]] = alinha_d
+ lista_A[lista_C[3]] = alinha_e
  print(f"Maribacter aestuarii {gene}       :" ,lista_A[0])
  print(f"Maribacter halichondriae {gene}   :", lista_A[1])
  print(f"Maribacter cobaltidurans {gene}   :", lista_A[2])
