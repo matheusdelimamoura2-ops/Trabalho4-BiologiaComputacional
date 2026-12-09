@@ -6,11 +6,27 @@ alinha_A.match_score = 1.0
 alinha_A.mismatch_score = -1.0
 alinha_A.open_gap_score = -8.0
 alinha_A.extend_gap_score = -1.0
-def alinha_estrela(alinha_a,alinha_b,i):
-  if (i >= len(alinha_a) or alinha_a[i] != "-") :
-     alinha_a = alinha_a[:i] + "-" + alinha_a[i:]
-     alinha_b = alinha_b[:i] + "-" + alinha_b[i:]
-  return alinha_a,alinha_b
+def alinha_estrela(alinha_a,alinha_a1,alinha_a2,alinha_a3,alinha_b,alinha_c,alinha_d,alinha_e):
+  i = 0
+  while i < max(len(alinha_a), len(alinha_a1), len(alinha_a2), len(alinha_a3)):
+   if i >= len(alinha_a) or alinha_a[i]  != "-" :
+    if (i < len(alinha_a1) and alinha_a1[i] == "-") or (i < len(alinha_a2) and alinha_a2[i] == "-") or (i < len(alinha_a3) and alinha_a3[1] == "-") :
+       alinha_a = alinha_a[:i] + "-" + alinha_a[i:]
+       alinha_b = alinha_b[:i] + "-" + alinha_b[i:]
+   if i >= len(alinha_a1) or alinha_a1[i]  != "-" :
+    if (i < len(alinha_a) and alinha_a[i] == "-") or (i < len(alinha_a2) and alinha_a2[i] == "-") or (i < len(alinha_a3) and alinha_a3[1] == "-") :
+       alinha_a1 = alinha_a1[:i] + "-" + alinha_a1[i:]
+       alinha_c = alinha_c[:i] + "-" + alinha_c[i:]
+   if i >= len(alinha_a2) or alinha_a2[i]  != "-" :
+    if (i < len(alinha_a) and alinha_a[i] == "-") or (i < len(alinha_a1) and alinha_a1[i] == "-") or (i < len(alinha_a3) and alinha_a3[1] == "-"):
+       alinha_a2 = alinha_a2[:i] + "-" + alinha_a2[i:]
+       alinha_d = alinha_d[:i] + "-" + alinha_d[i:]
+   if i >= len(alinha_a3) or alinha_a3[i] != "-":
+    if (i < len(alinha_a) and alinha_a[i] == "-") or (i < len(alinha_a1) and alinha_a1[i] == "-") or (i < len(alinha_a2) and alinha_a2[1] == "-") :
+        alinha_a3 = alinha_a3[:i] + "-" + alinha_a3[i:]
+        alinha_e = alinha_e[:i] + "-" + alinha_e[i:]
+   i += 1
+  return alinha_a,alinha_b,alinha_c,alinha_d,alinha_e
 def arquivo(st,gene):
     alvo_tag = f"[gene={gene}]"
     for record in SeqIO.parse(st, "fasta"):
@@ -51,15 +67,7 @@ def comparacao_genes(s,w,t,y,z,gene):
  alinha_1,alinha_t = alinha(lista_A[index_A],lista_A[lista_C[1]])
  alinha_2,alinha_y =  alinha(lista_A[index_A],lista_A[lista_C[2]])
  alinha_3,alinha_z = alinha(lista_A[index_A],lista_A[lista_C[3]])
- i = 0
- while i < max(len(alinha_0),len(alinha_1),len(alinha_2),len(alinha_3)) :
-  abc = (( i < len(alinha_0) and alinha_0[i] == "-" ) or (i < len(alinha_1) and alinha_1[i] == "-" ) or (i < len(alinha_2) and alinha_2[i] == "-") or (i < len(alinha_3) and alinha_3[i] == "-"))
-  if abc:
-   alinha_0,alinha_s = alinha_estrela(alinha_0, alinha_s, i)
-   alinha_1,alinha_t = alinha_estrela(alinha_1, alinha_t, i)
-   alinha_2, alinha_y =  alinha_estrela(alinha_2, alinha_y, i)
-   alinha_3, alinha_z = alinha_estrela(alinha_3, alinha_z, i)
-  i += 1
+ alinha_0,alinha_s,alinha_t ,alinha_y,alinha_z = alinha_estrela(alinha_0, alinha_1,alinha_2,alinha_3,alinha_s,alinha_t,alinha_y,alinha_z)
  lista_A[index_A] = alinha_0
  lista_A[lista_C[0]] = alinha_s
  lista_A[lista_C[1]] = alinha_t
