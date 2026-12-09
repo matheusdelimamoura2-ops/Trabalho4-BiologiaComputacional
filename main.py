@@ -8,25 +8,18 @@ alinha_A.open_gap_score = -8.0
 alinha_A.extend_gap_score = -1.0
 def alinha_estrela(alinha_a,alinha_a1,alinha_a2,alinha_a3,alinha_b,alinha_c,alinha_d,alinha_e):
   i = 0
-  while i < max(len(alinha_a), len(alinha_a1), len(alinha_a2), len(alinha_a3)):
-   if i >= len(alinha_a) or alinha_a[i]  != "-" :
-    if (i < len(alinha_a1) and alinha_a1[i] == "-") or (i < len(alinha_a2) and alinha_a2[i] == "-") or (i < len(alinha_a3) and alinha_a3[1] == "-") :
-       alinha_a = alinha_a[:i] + "-" + alinha_a[i:]
-       alinha_b = alinha_b[:i] + "-" + alinha_b[i:]
-   if i >= len(alinha_a1) or alinha_a1[i]  != "-" :
-    if (i < len(alinha_a) and alinha_a[i] == "-") or (i < len(alinha_a2) and alinha_a2[i] == "-") or (i < len(alinha_a3) and alinha_a3[1] == "-") :
-       alinha_a1 = alinha_a1[:i] + "-" + alinha_a1[i:]
-       alinha_c = alinha_c[:i] + "-" + alinha_c[i:]
-   if i >= len(alinha_a2) or alinha_a2[i]  != "-" :
-    if (i < len(alinha_a) and alinha_a[i] == "-") or (i < len(alinha_a1) and alinha_a1[i] == "-") or (i < len(alinha_a3) and alinha_a3[1] == "-"):
-       alinha_a2 = alinha_a2[:i] + "-" + alinha_a2[i:]
-       alinha_d = alinha_d[:i] + "-" + alinha_d[i:]
-   if i >= len(alinha_a3) or alinha_a3[i] != "-":
-    if (i < len(alinha_a) and alinha_a[i] == "-") or (i < len(alinha_a1) and alinha_a1[i] == "-") or (i < len(alinha_a2) and alinha_a2[1] == "-") :
-        alinha_a3 = alinha_a3[:i] + "-" + alinha_a3[i:]
-        alinha_e = alinha_e[:i] + "-" + alinha_e[i:]
+  lista_abc = [alinha_a,alinha_a1,alinha_a2,alinha_a3]
+  lista_cba = [ alinha_b,alinha_c,alinha_d,alinha_e]
+  while i < max(len(alinha_a), len(alinha_a1), len(alinha_a2), len(alinha_a3)) :
+   for j in range(4):
+    lista_bca = lista_abc.copy()
+    lista_bca.remove(lista_abc[j])
+    if i >= len(lista_abc[j]) or lista_abc[j][i] != "-":
+        if (i < len(lista_bca[0]) and lista_bca[0][i] == "-") or (i < len(lista_bca[1]) and lista_bca[1][i] == "-") or (i < len(lista_bca[2]) and lista_bca[2][i] == "-"):
+         lista_abc[j] =  lista_abc[j][:i] + "-" +  lista_abc[j][i:]
+         lista_cba[j] = lista_cba[j][:i] + "-" + lista_cba[j][i:]
    i += 1
-  return alinha_a,alinha_b,alinha_c,alinha_d,alinha_e
+  return lista_abc[0],lista_cba[0],lista_cba[1],lista_cba[2],lista_cba[3]
 def arquivo(st,gene):
     alvo_tag = f"[gene={gene}]"
     for record in SeqIO.parse(st, "fasta"):
