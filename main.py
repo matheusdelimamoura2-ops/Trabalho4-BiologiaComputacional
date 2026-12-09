@@ -12,10 +12,10 @@ def alinha_estrela(alinha_a,alinha_a1,alinha_a2,alinha_a3,alinha_b,alinha_c,alin
   lista_cba = [ alinha_b,alinha_c,alinha_d,alinha_e]
   while i < max(len(alinha_a), len(alinha_a1), len(alinha_a2), len(alinha_a3)) :
    for j in range(4):
-    lista_bca = lista_abc.copy()
-    lista_bca.remove(lista_abc[j])
+    lista_abc_ = lista_abc.copy()
+    lista_abc_.remove(lista_abc[j])
     if i >= len(lista_abc[j]) or lista_abc[j][i] != "-":
-        if (i < len(lista_bca[0]) and lista_bca[0][i] == "-") or (i < len(lista_bca[1]) and lista_bca[1][i] == "-") or (i < len(lista_bca[2]) and lista_bca[2][i] == "-"):
+        if (i < len(lista_abc_[0]) and lista_abc_[0][i] == "-") or (i < len(lista_abc_[1]) and lista_abc_[1][i] == "-") or (i < len(lista_abc_[2]) and lista_abc_[2][i] == "-"):
          lista_abc[j] =  lista_abc[j][:i] + "-" +  lista_abc[j][i:]
          lista_cba[j] = lista_cba[j][:i] + "-" + lista_cba[j][i:]
    i += 1
@@ -56,11 +56,11 @@ def comparacao_genes(s,w,t,y,z,gene):
       soma = 0
  index_A = lista_B.index(max(lista_B))
  lista_C.remove(index_A)
- alinha_0,alinha_s = alinha(lista_A[index_A],lista_A[lista_C[0]])
- alinha_1,alinha_t = alinha(lista_A[index_A],lista_A[lista_C[1]])
- alinha_2,alinha_y =  alinha(lista_A[index_A],lista_A[lista_C[2]])
- alinha_3,alinha_z = alinha(lista_A[index_A],lista_A[lista_C[3]])
- alinha_0,alinha_s,alinha_t ,alinha_y,alinha_z = alinha_estrela(alinha_0, alinha_1,alinha_2,alinha_3,alinha_s,alinha_t,alinha_y,alinha_z)
+ alinha_a,alinha_b = alinha(lista_A[index_A],lista_A[lista_C[0]])
+ alinha_a1,alinha_c = alinha(lista_A[index_A],lista_A[lista_C[1]])
+ alinha_a2,alinha_d =  alinha(lista_A[index_A],lista_A[lista_C[2]])
+ alinha_a3,alinha_e = alinha(lista_A[index_A],lista_A[lista_C[3]])
+ alinha_0,alinha_s,alinha_t ,alinha_y,alinha_z = alinha_estrela(alinha_a, alinha_a1,alinha_a2,alinha_a3,alinha_b,alinha_c,alinha_d,alinha_e)
  lista_A[index_A] = alinha_0
  lista_A[lista_C[0]] = alinha_s
  lista_A[lista_C[1]] = alinha_t
