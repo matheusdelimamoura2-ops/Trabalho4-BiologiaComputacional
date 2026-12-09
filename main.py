@@ -20,7 +20,7 @@ def alinha_estrela(alinha_a,alinha_a1,alinha_a2,alinha_a3,alinha_b,alinha_c,alin
          lista_abc[j] =  lista_abc[j][:i] + "-" +  lista_abc[j][i:]
          lista_cba[j] = lista_cba[j][:i] + "-" + lista_cba[j][i:]
    i += 1
-   max_a = max(len(alinha_a),len(alinha_a1),len(alinha_a2),len(alinha_a3))
+   max_a = max(len(lista_abc[0]),len(lista_abc[1]),len(lista_abc[2]),len(lista_abc[3]))
   return lista_abc[0],lista_cba[0],lista_cba[1],lista_cba[2],lista_cba[3]
 def arquivo(st,gene):
     alvo_tag = f"[gene={gene}]"
