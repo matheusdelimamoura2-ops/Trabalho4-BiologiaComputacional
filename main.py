@@ -73,13 +73,23 @@ def comparacao_genes(s,w,t,y,z,gene):
  print(f"Maribacter cobaltidurans {gene}   :", lista_A[2])
  print(f"Maribacter dokdonensis {gene}     :", lista_A[3])
  print(f"Maribacter hydrothermalis {gene}  :", lista_A[4])
+ with open("saida.txt","a",encoding="utf-8") as saida:
+     print(f"Maribacter aestuarii {gene} :\n", lista_A[0],file=saida)
+     print(f"Maribacter halichondriae {gene} :\n", lista_A[1],file=saida)
+     print(f"Maribacter cobaltidurans {gene} :\n", lista_A[2],file=saida)
+     print(f"Maribacter dokdonensis {gene} :\n", lista_A[3],file=saida)
+     print(f"Maribacter hydrothermalis {gene} :\n", lista_A[4],file=saida)
  matriz_D = ["Maribacter aestuarii","Maribacter halichondriae","Maribacter cobaltidurans","Maribacter dokdonensis","Maribacter hydrothermalis"]
  for i in range(0,5) :
   for j in range (0,5) :
     if i == j or i > j :
       continue
     else:
-     print(f"Identidade Par-a-Par entre o gene {gene} da {matriz_D[i]} e o gene {gene} da {matriz_D[j]} é :" , identidade(lista_A[i],lista_A[j]),"%")
+     print(f"Identidade Par-a-Par entre o gene {gene} da {matriz_D[i]} e o gene {gene} da {matriz_D[j]} é de :" , identidade(lista_A[i],lista_A[j]),"%")
+     with open("saida.txt", "a", encoding="utf-8") as saida:
+      print(f"Identidade Par-a-Par entre o gene {gene} da {matriz_D[i]}\n e o gene {gene} da {matriz_D[j]} é de :", identidade(lista_A[i], lista_A[j]), "%",file=saida)
+with open("saida.txt", "w", encoding="utf-8") as saida:
+  saida.write("")
 s_dna_A = arquivo("Maribacter_aestuarii.fna","dnaA")
 w_dna_A  = arquivo("Maribacter_halichondriae.fna","dnaA")
 t_dna_A = arquivo("Maribacter_cobaltidurans.fna","dnaA")
