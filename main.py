@@ -1,207 +1,106 @@
-i = 0
-j = 0
-s = ""
-t = ""
-alinha_l = []
-nome_arquivo = 'Sequencia1.txt'
-def p(i,j):
-    if s[i-1] == t[j-1]:
-        print(s[i-1],t[j-1])
-        return 1
-    elif s[i-1] != t[j-1] :
-        print(s[i-1],t[j-1])
-        return -1
-def entrada(s,t):
- g = -2
- p_1 = 1
- p_2 = -1
- a = input("Digite qual linha para s: ")
- b = input("Digite qual linha para t: ")
- c = input("Digite 1 se quer alinhamento global , digite 2 se quer o alinhamento semi-global ou digite 3 para alinhamento local: ")
- d = input("Digite 1 se quer  pontuação padrão ou 2 se quer pontuação de g persornalizada : ")
- if d == "2":
-     g = int(input("Qual a  pontuação do g : "))
- with open(nome_arquivo, 'r', encoding='utf-8') as arquivo:
-     for i, linha in enumerate(arquivo, start=1):
-         if str(i) == a :
-             s = linha.strip()
-             print(s)
-         if str(i) == b:
-             t = linha.strip()
-             print(t)
- return s,t,c,g,p_1,p_2
-def similaridade(s,t,g) :
- m = len(s)
- n = len(t)
- matriz = [[0 for _ in range(n+1)] for _ in range(m+1)]
- for i in range(m+1):
-  matriz[i][0] = i * g
- for j in range(n+1):
-    matriz[0][j] = j * g
- for i in range(1,m+1):
-    for j in range(1,n+1):
-        matriz[i][j] = max(matriz[i-1][j] + g , matriz[i][j-1] + g, matriz[i-1][j-1] + p(i,j))
- for linha in matriz:
-  print(" ".join(f"{num:>5}" for num in linha))
- return matriz
-def similaridade_semiglobal(s,t,g) :
- m = len(s)
- n = len(t)
- matriz = [[0 for _ in range(n+1)] for _ in range(m+1)]
- for i in range(1,m+1):
-    for j in range(1,n+1):
-        matriz[i][j] = max(matriz[i-1][j] + g , matriz[i][j-1] + g, matriz[i-1][j-1] + p(i,j))
- for linha in matriz:
-  print(" ".join(f"{num:>5}" for num in linha))
- return matriz
-def similaridade_local(s,t,g) :
- m = len(s)
- n = len(t)
- matriz = [[0 for _ in range(n+1)] for _ in range(m+1)]
- for i in range(1,m+1):
-    for j in range(1,n+1):
-        matriz[i][j] = max(0,matriz[i-1][j] + g , matriz[i][j-1] + g, matriz[i-1][j-1] + p(i,j))
- for linha in matriz:
-  print(" ".join(f"{num:>5}" for num in linha))
- return matriz
-def alinha(i,j,m_sim,) :
- global s,t,g
- alinha_s = ""
- alinha_t = ""
- if i == 0 and j == 0:
-  return alinha_s,alinha_t
- elif i > 0 and m_sim[i][j] == m_sim[i-1][j] + g :
-     alinha_s,alinha_t = alinha(i - 1, j, m_sim)
-     alinha_s += s[i-1]
-     alinha_t += "_"
- elif i > 0 and j > 0 and m_sim[i][j] == m_sim[i - 1][j - 1] + p(i,j) :
-     alinha_s,alinha_t = alinha(i-1,j-1,m_sim)
-     alinha_s += s[i-1]
-     alinha_t += t[j-1]
- elif j > 0 and m_sim[i][j] == m_sim[i][j-1] + g :
-    alinha_s,alinha_t = alinha(i,j-1,m_sim)
-    alinha_s += "_"
-    alinha_t += t[j-1]
- return alinha_s,alinha_t
-def alinha_local(i,j,m_sim,) :
- global s,t
- alinha_s = ""
- alinha_t = ""
- if m_sim[i][j] == 0:
-   return alinha_s,alinha_t
- elif i > 0 and m_sim[i][j] == m_sim[i-1][j] + g :
-     alinha_s,alinha_t = alinha_local(i - 1, j, m_sim)
-     alinha_s += s[i-1]
-     alinha_t += "_"
- elif i > 0 and j > 0 and m_sim[i][j] == m_sim[i - 1][j - 1] + p(i,j) :
-     alinha_s,alinha_t = alinha_local(i-1,j-1,m_sim)
-     alinha_s += s[i-1]
-     alinha_t += t[j-1]
- elif j > 0 and m_sim[i][j] == m_sim[i][j-1] + g :
-    alinha_s ,alinha_t = alinha_local(i,j-1,m_sim)
-    alinha_s += "_"
-    alinha_t += t[j-1]
- return alinha_s,alinha_t
-def alinha_semiglobal(i,j,m_sim) :
- global s,t,g,m,n
- alinha_s = ""
- alinha_t = ""
- if i == 0 and j == 0:
-  return  alinha_s,alinha_t
- elif i == 0:
-   alinha_s, alinha_t = alinha_semiglobal(i,j - 1, m_sim)
-   alinha_s += "_"
-   alinha_t += t[j-1]
- elif j == 0:
-     alinha_s, alinha_t = alinha_semiglobal(i-1,j, m_sim)
-     alinha_s +=  s[i-1]
-     alinha_t += "_"
- elif i > 0 and m_sim[i][j] == m_sim[i - 1][j] + g:
-     alinha_s, alinha_t = alinha_semiglobal(i - 1, j, m_sim)
-     alinha_s += s[i - 1]
-     alinha_t += "_"
-     print(i, j)
- elif i > 0 and j > 0 and m_sim[i][j] == m_sim[i - 1][j - 1] + p(i,j) :
-     alinha_s,alinha_t = alinha_semiglobal(i-1,j-1,m_sim)
-     alinha_s += s[i-1]
-     alinha_t += t[j-1]
-     print(i,j)
- elif j > 0 and m_sim[i][j] == m_sim[i][j-1] + g :
-    alinha_s,alinha_t = alinha_semiglobal(i,j-1,m_sim)
-    alinha_s += "_"
-    alinha_t += t[j-1]
-    print(i,j)
- if i == m and j == n :
-    if i < len(s):
-     while i <= len(s):
-      alinha_s += s[i-1]
-      alinha_t += "_"
-      i += 1
-    elif j < len(t):
-     while i <= len(t):
-      alinha_s += "_"
-      alinha_t += t[j-1]
-      i += 1
- return alinha_s,alinha_t
-def m_pontuacao(m_sim,m,n) :
- global s,t
- m = len(s)
- n = len(t)
- c,d = 0,n
- print(m,n)
- maior = m_sim[0][n]
- for i in range(0,m+1):
-  if m_sim[i][n] >= maior:
-      maior = m_sim[i][n]
-      c = i
-      d = n
- for j in range(0,n+1):
-  if m_sim[m][j] >= maior:
-      maior = m_sim[m][j]
-      c = m
-      d = j
- return c,d
-def m_pontuacao_local(m_sim,m,n) :
- a = (0.0,0)
- lista = []
- c,d = 0,0
- for i in range(1,m+1):
-  for j in range(1,n+1):
-   if max(m_sim[i][j],m_sim[c][d]) == m_sim[i][j]:
-     a = (m_sim[i][j], i, j)
-     c = i
-     d = j
-     if len(lista) < 3 :
-      lista.append(a)
-     else:
-      lista.pop(0)
-      lista.append(a)
- return lista[0][1],lista[0][2],lista[1][1],lista[1][2],lista[2][1],lista[2][2]
-s,t,c,g,p_1,p_2 = entrada(s,t)
-m = len(s)
-n = len(t)
-if c == "2":
- m_sim = similaridade_semiglobal(s,t,g)
- m,n = m_pontuacao(m_sim,m,n)
- alinha_s,alinha_t = alinha_semiglobal(m,n,m_sim)
- print(alinha_s)
- print(alinha_t)
-elif c == "1":
- m_sim = similaridade(s,t,g)
- alinha_s,alinha_t = alinha(m, n,m_sim)
- print(alinha_s)
- print(alinha_t)
-elif  c == "3":
- m_sim = similaridade_local(s,t,g)
- m,n,m_1,n_1,m_2,n_2 = m_pontuacao_local(m_sim,m,n)
- alinha_s,alinha_t = alinha_local(m,n,m_sim)
- alinha_l.append(alinha_s)
- alinha_l.append(alinha_t)
- alinha_s,alinha_t = alinha_local(m_1, n_1,m_sim)
- alinha_l.append(alinha_s)
- alinha_l.append(alinha_t)
- alinha_s,alinha_t = alinha_local(m_2, n_2,m_sim)
- alinha_l.append(alinha_s)
- alinha_l.append(alinha_t)
- for linha in alinha_l:
-  print(linha)
+from Bio import SeqIO
+from Bio.Align import PairwiseAligner
+alinha_A = PairwiseAligner()
+alinha_A.mode = "global"
+alinha_A.match_score = 1.0
+alinha_A.mismatch_score = -1.0
+alinha_A.open_gap_score = -8.0
+alinha_A.extend_gap_score = -1.0
+def alinha_estrela(alinha_a,alinha_a1,alinha_a2,alinha_a3,alinha_b,alinha_c,alinha_d,alinha_e):
+  lista_abc = [alinha_a,alinha_a1,alinha_a2,alinha_a3]
+  lista_cba = [ alinha_b,alinha_c,alinha_d,alinha_e]
+  i = 0
+  max_a = max(len(alinha_a),len(alinha_a1),len(alinha_a2),len(alinha_a3))
+  while i < max_a :
+   for j in range(4):
+    lista_abc_ = lista_abc.copy()
+    lista_abc_.pop(j)
+    if i >= len(lista_abc[j]) or lista_abc[j][i] != "-":
+        if (i < len(lista_abc_[0]) and lista_abc_[0][i] == "-") or (i < len(lista_abc_[1]) and lista_abc_[1][i] == "-") or (i < len(lista_abc_[2]) and lista_abc_[2][i] == "-"):
+         lista_abc[j] =  lista_abc[j][:i] + "-" +  lista_abc[j][i:]
+         lista_cba[j] = lista_cba[j][:i] + "-" + lista_cba[j][i:]
+   i += 1
+   max_a = max(len(lista_abc[0]),len(lista_abc[1]),len(lista_abc[2]),len(lista_abc[3]))
+  return lista_abc[0],lista_cba[0],lista_cba[1],lista_cba[2],lista_cba[3]
+def arquivo(st,gene):
+    alvo_tag = f"[gene={gene}]"
+    for record in SeqIO.parse(st, "fasta"):
+     if alvo_tag in record.description:
+       return str(record.seq)
+def identidade(str1,str2):
+    tam = 0
+    match = 0
+    for a ,b in zip(str1,str2) :
+      if a == "-" and b == "-" :
+         continue
+      tam += 1
+      if a == b :
+       match += 1
+    return round(match/tam * 100 , 2)
+def alinha(s,t) :
+ melhor = alinha_A.align(s,t)[0]
+ return str(melhor[0]),str(melhor[1])
+def comparacao_genes(s,w,t,y,z,gene):
+ lista_A = [s,w,t,y,z]
+ matriz_A = [[0 for _ in range(5)] for _ in range(5)]
+ soma = 0
+ lista_B = []
+ lista_C = [0,1,2,3,4]
+ for i in range(0,5) :
+  for j in range (0,5) :
+    if i == j :
+      continue
+    else:
+     matriz_A[i][j] = alinha_A.score(lista_A[i],lista_A[j])
+     soma += matriz_A[i][j]
+     if j == 4 :
+      lista_B.append(soma)
+      soma = 0
+ index_A = lista_B.index(max(lista_B))
+ lista_C.remove(index_A)
+ alinha_a,alinha_b = alinha(lista_A[index_A],lista_A[lista_C[0]])
+ alinha_a1,alinha_c = alinha(lista_A[index_A],lista_A[lista_C[1]])
+ alinha_a2,alinha_d =  alinha(lista_A[index_A],lista_A[lista_C[2]])
+ alinha_a3,alinha_e = alinha(lista_A[index_A],lista_A[lista_C[3]])
+ alinha_a,alinha_b,alinha_c,alinha_d,alinha_e = alinha_estrela(alinha_a, alinha_a1,alinha_a2,alinha_a3,alinha_b,alinha_c,alinha_d,alinha_e)
+ lista_A[index_A] = alinha_a
+ lista_A[lista_C[0]] = alinha_b
+ lista_A[lista_C[1]] = alinha_c
+ lista_A[lista_C[2]] = alinha_d
+ lista_A[lista_C[3]] = alinha_e
+ print(f"Maribacter aestuarii {gene}       :" ,lista_A[0])
+ print(f"Maribacter halichondriae {gene}   :", lista_A[1])
+ print(f"Maribacter cobaltidurans {gene}   :", lista_A[2])
+ print(f"Maribacter dokdonensis {gene}     :", lista_A[3])
+ print(f"Maribacter hydrothermalis {gene}  :", lista_A[4])
+ matriz_D = ["Maribacter aestuarii","Maribacter halichondriae","Maribacter cobaltidurans","Maribacter dokdonensis","Maribacter hydrothermalis"]
+ for i in range(0,5) :
+  for j in range (0,5) :
+    if i == j or i > j :
+      continue
+    else:
+     print(f"Identidade Par-a-Par entre o gene {gene} da {matriz_D[i]} e o gene {gene} da {matriz_D[j]} é :" , identidade(lista_A[i],lista_A[j]),"%")
+s_dna_A = arquivo("Maribacter_aestuarii.fna","dnaA")
+w_dna_A  = arquivo("Maribacter_halichondriae.fna","dnaA")
+t_dna_A = arquivo("Maribacter_cobaltidurans.fna","dnaA")
+y_dna_A = arquivo("Maribacter_dokdonensis.fna","dnaA")
+z_dna_A = arquivo(".Maribacter_hydrothermalis.fna","dnaA")
+s_dna_B = arquivo("Maribacter_aestuarii.fna","dnaB")
+w_dna_B  = arquivo("Maribacter_halichondriae.fna","dnaB")
+t_dna_B = arquivo("Maribacter_cobaltidurans.fna","dnaB")
+y_dna_B = arquivo("Maribacter_dokdonensis.fna","dnaB")
+z_dna_B = arquivo(".Maribacter_hydrothermalis.fna","dnaB")
+s_gyrB = arquivo("Maribacter_aestuarii.fna","gyrB")
+w_gyrB = arquivo("Maribacter_halichondriae.fna","gyrB")
+t_gyrB = arquivo("Maribacter_cobaltidurans.fna","gyrB")
+y_gyrB = arquivo("Maribacter_dokdonensis.fna","gyrB")
+z_gyrB = arquivo(".Maribacter_hydrothermalis.fna","gyrB")
+comparacao_genes(s_dna_A,w_dna_A,t_dna_A,y_dna_A,z_dna_A,"dnaA")
+comparacao_genes(s_dna_B,w_dna_B,t_dna_B,y_dna_B,z_dna_B,"dnaB")
+comparacao_genes(s_gyrB,w_gyrB,t_gyrB,y_gyrB,z_gyrB,"gyrB")
+
+
+
+
+
+
