@@ -88,7 +88,7 @@ def comparacao_genes(s,w,t,y,z,gene):
      with open("saida.txt", "a", encoding="utf-8") as saida:
       print(f"Identidade Par-a-Par entre o gene {gene} da {matriz_D[i]}\n e o gene {gene} da {matriz_D[j]} é de :", identidade(lista_A[i], lista_A[j]), "%",file=saida)
 with open("saida.txt", "w", encoding="utf-8") as saida:
-  saida.write("Resultado do alinhamento estrela e identidade Par-a-Par : ")
+  saida.write("Resultado dos alinhamentos estrelas e das identidades Par-a-Par : ")
 print("Resultado do alinhamento estrela e identidade Par-a-Par : ")
 s_dna_A = arquivo("Maribacter_aestuarii.fna","dnaA")
 w_dna_A  = arquivo("Maribacter_halichondriae.fna","dnaA")
