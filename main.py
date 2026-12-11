@@ -69,13 +69,10 @@ def comparacao_genes(s,w,t,y,z,gene):
  lista_A[lista_C[2]] = alinha_d
  lista_A[lista_C[3]] = alinha_e
  matriz_D = ["Maribacter aestuarii","Maribacter halichondriae","Maribacter cobaltidurans","Maribacter dokdonensis","Maribacter hydrothermalis"]
+ matriz_E = [f"Maribacter aestuarii {gene}       :" ,f"Maribacter halichondriae {gene}   :",f"Maribacter cobaltidurans {gene}   :",f"Maribacter dokdonensis {gene}     :",f"Maribacter hydrothermalis {gene}  :"]
  for i in range(5):
     lista_A[i] = lista_A[i].replace("-","_")
- print(f"Maribacter aestuarii {gene}       :" ,lista_A[0])
- print(f"Maribacter halichondriae {gene}   :", lista_A[1])
- print(f"Maribacter cobaltidurans {gene}   :", lista_A[2])
- print(f"Maribacter dokdonensis {gene}     :", lista_A[3])
- print(f"Maribacter hydrothermalis {gene}  :", lista_A[4])
+    print(matriz_E[i] ,lista_A[i])
  with open("saida.txt","a",encoding="utf-8") as saida:
      print(f"Maribacter aestuarii {gene} :\n", lista_A[0],file=saida)
      print(f"Maribacter halichondriae {gene} :\n", lista_A[1],file=saida)
